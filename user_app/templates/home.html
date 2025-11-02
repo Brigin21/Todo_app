@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+        }
+
+        .task-container {
+            background: rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+
+        .task {
+            background: rgba(255, 255, 255, 0.15);
+            margin: 12px 0;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: 0.3s;
+        }
+
+        .task:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .task h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .task small {
+            color: #eaeaea;
+            display: block;
+            font-size: 0.85rem;
+        }
+
+        .status {
+            margin-top: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .completed {
+            color: #4ef037;
+        }
+
+        .pending {
+            color: #ff5757;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: #fff;
+            background: #222;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #444;
+        }
+
+        .add-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #00bcd4;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #0097a7;
+        }
+
+        @media (max-width: 600px) {
+            .task-container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 My To-Do List</h1>
+        <p>Track your progress and stay productive</p>
+    </header>
+
+    <div class="task-container">
+   
+
+        <h2>welcome {{user}}</h2>
+        {% for task in tasks %}
+            <div class="task">
+                <div>
+                    <h3>{{ task.task_name }}</h3>
+                    <small>Due: {{ task.due_date }}</small>
+                    <small>Priority: {{ task.priority }}</small>
+                    <div class="status {% if task.is_completed %}completed{% else %}pending{% endif %}">
+                        {% if task.is_completed %}
+                            ✅ Completed
+                        {% else %}
+                            ⏳ Pending
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="buttons">
+                    <a href="{%url 'update' task.id%}" class="btn">Edit</a>
+                    <a href="{%url 'delete' task.id%}" class="btn">Delete</a>
+                    <a href="{%url 'complete' task.id%}" class="btn btn-sm btn-completed">Completed</a>
+                </div>
+            </div>
+        {% empty %}
+            <p style="text-align:center;">No tasks yet — add one below 👇</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'add' %}" class="add-btn">+ Add New Task</a>
+
+</body>
+</html>

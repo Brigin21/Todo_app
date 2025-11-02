@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker - Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #1e1e2f, #121212);
+      transition: background 0.2s;
+    }
+
+    /* Dynamic animated background */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #00eaff, #4f46e5, #0f2027);
+      transition: background 0.1s ease;
+      z-index: 0;
+      filter: blur(100px);
+      animation: hueShift 10s linear infinite;
+    }
+
+    @keyframes hueShift {
+      0% { filter: hue-rotate(0deg) blur(100px); }
+      100% { filter: hue-rotate(360deg) blur(100px); }
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      padding: 45px 35px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+      width: 350px;
+      color: #fff;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .login-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 60px rgba(0, 255, 255, 0.3);
+    }
+
+    .login-container h2 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #67e8f9, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-container label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #e0e0e0;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    .login-container input::placeholder {
+      color: #ccc;
+    }
+
+    .login-container input:focus {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 10px #67e8f9;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #80deea, #a78bfa);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .login-container button:hover {
+      background: linear-gradient(90deg, #67e8f9, #c084fc);
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(103, 232, 249, 0.4);
+    }
+
+    /* Custom glowing cursor */
+    .cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #00eaff 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1000;
+      mix-blend-mode: screen;
+    }
+
+    @media (max-width: 450px) {
+      .login-container {
+        width: 90%;
+        padding: 30px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Todo Login</h2>
+    <form action="" method="post">
+      {% csrf_token %}
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" placeholder="Enter your username" required>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" placeholder="Enter your password" required>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <div class="cursor"></div>
+
+  <script>
+    const cursor = document.querySelector(".cursor");
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+      document.body.style.setProperty("--x", e.clientX + "px");
+      document.body.style.setProperty("--y", e.clientY + "px");
+    });
+  </script>
+</body>
+</html>
